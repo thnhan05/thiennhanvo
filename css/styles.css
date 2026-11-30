@@ -396,9 +396,9 @@ strong {
 }
 
 .intro-image img {
-  width: 200px;
+  width: 210px;
   height: auto;
-  aspect-ratio: 630 / 945; /* Exactly matches photo.jpg natural aspect ratio */
+  aspect-ratio: 629 / 733; /* Matches natural aspect ratio of photo (629x733) */
   border-radius: 10px;
   object-fit: cover;
   border: 2px solid var(--color-surface);
@@ -1160,9 +1160,9 @@ footer {
   }
 
   .intro-image img {
-    width: 165px;
+    width: 175px;
     height: auto;
-    aspect-ratio: 630 / 945;
+    aspect-ratio: 629 / 733;
     border-radius: 10px;
   }
 
