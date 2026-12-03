@@ -862,12 +862,12 @@ strong {
   display: flex;
   justify-content: space-evenly;
   align-items: flex-end;
-  padding: 0 0.75rem;
+  padding: 0 0.5rem;
 }
 
 .chart-col {
   height: 100%;
-  width: 58px;
+  width: 52px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1702,7 +1702,7 @@ footer {
   }
 
   .chart-col {
-    width: 50px;
+    width: 44px;
   }
 
   .entry-header {
