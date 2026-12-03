@@ -633,6 +633,333 @@ strong {
 }
 
 /* ===== Publications ===== */
+.pub-chart-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pub-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pub-chart-title {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pub-chart-title i {
+  color: var(--color-link);
+}
+
+.pub-chart-subtitle {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-top: 0.15rem;
+}
+
+.pub-kpi-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pub-kpi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  background: var(--color-thumbnail-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.pub-kpi strong {
+  color: var(--color-text);
+  font-weight: 750;
+}
+
+.pub-kpi.highlight {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
+}
+
+.pub-kpi.highlight strong {
+  color: #047857;
+}
+
+[data-theme="dark"] .pub-kpi.highlight {
+  color: #34d399;
+}
+
+[data-theme="dark"] .pub-kpi.highlight strong {
+  color: #6ee7b7;
+}
+
+.pub-kpi.nature {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #dc2626;
+}
+
+.pub-kpi.nature strong {
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .pub-kpi.nature {
+  color: #f87171;
+}
+
+[data-theme="dark"] .pub-kpi.nature strong {
+  color: #fca5a5;
+}
+
+.pub-chart-body {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pub-bar-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+  padding: 0.4rem 0.4rem 1.75rem 0.2rem;
+}
+
+.chart-y-axis {
+  height: 176px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1;
+  padding-right: 0.25rem;
+  user-select: none;
+}
+
+.chart-y-axis span {
+  transform: translateY(-0.35em);
+}
+
+.chart-y-axis span:last-child {
+  transform: translateY(0.35em);
+}
+
+.chart-plot-area {
+  position: relative;
+  flex: 1;
+  height: 176px;
+}
+
+.chart-grid-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.grid-line {
+  width: 100%;
+  border-top: 1px dashed var(--color-border);
+}
+
+.grid-line.base {
+  border-top: 1.5px solid var(--color-muted);
+}
+
+.chart-bars {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  padding: 0 0.75rem;
+}
+
+.chart-col {
+  height: 100%;
+  width: 72px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.bar-total-label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: var(--color-text);
+  margin-bottom: 3px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.bar-stack {
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 7px 7px 0 0;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.chart-col:hover .bar-stack {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.bar-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: default;
+}
+
+.bar-seg:first-child {
+  border-bottom: none;
+}
+
+.seg-journal {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.seg-conference {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.seg-abstract {
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.seg-preprint {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.bar-year-label {
+  position: absolute;
+  bottom: -1.65rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.pub-chart-legend-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.legend-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.chart-legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+
+.chart-legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.legend-count {
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+}
+
+.legend-count small {
+  font-weight: 500;
+  color: var(--color-muted);
+  font-family: var(--font-main);
+  font-size: 0.76rem;
+}
+
+.year-summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.year-pill {
+  font-size: 0.79rem;
+  color: var(--color-text-secondary);
+  background: var(--color-thumbnail-bg);
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+}
+
+.year-pill strong {
+  color: var(--color-link);
+}
+
 .publications-list {
   margin-top: 0.5rem;
 }
@@ -1301,6 +1628,15 @@ footer {
 
   .news-desc {
     padding-left: 0.75rem;
+  }
+
+  .pub-chart-body {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .chart-col {
+    width: 60px;
   }
 
   .entry-header {
