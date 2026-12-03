@@ -749,7 +749,7 @@ strong {
 }
 
 .chart-y-axis {
-  height: 176px;
+  height: 200px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -774,7 +774,7 @@ strong {
 .chart-plot-area {
   position: relative;
   flex: 1;
-  height: 176px;
+  height: 200px;
 }
 
 .chart-grid-lines {
